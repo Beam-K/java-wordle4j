@@ -1,4 +1,7 @@
 package ru.yandex.practicum;
+import java.io.IOException;
+import java.util.Scanner;
+
 
 /*
 в главном классе нам нужно:
@@ -12,7 +15,12 @@ package ru.yandex.practicum;
 public class Wordle {
 
     public static void main(String[] args) {
+        Logger logger = new Logger();
+        logger.logInfo("Программа запущена");
+        WordleDictionaryLoader wdl = new WordleDictionaryLoader(logger);
+        wdl.readWordsFromFile("words_ru.txt");
 
+        logger.close();
     }
 
 }
