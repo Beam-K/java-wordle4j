@@ -8,6 +8,10 @@ import java.io.PrintWriter;
 public class Logger {
     PrintWriter writer;
 
+    public Logger(PrintWriter writer) {
+        this.writer = writer;
+    }
+
     public Logger() {
         try {
             // true означает, что мы дописываем в конец, а не стираем старое
