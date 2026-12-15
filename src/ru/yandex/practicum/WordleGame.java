@@ -128,5 +128,10 @@ public class WordleGame {
     public int getCurrentStep() { return currentStep; }
     public int getMaxSteps(){return maxSteps;}
     public String getAnswer() { return answer; }
+
+    // только для тестов!
+    public void setAnswerForTest(String answer) {
+        this.answer = answer;
+    }
 }
 
