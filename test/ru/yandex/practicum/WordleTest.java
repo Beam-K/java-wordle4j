@@ -30,7 +30,7 @@ class WordleTest {
             dictionary.add("багет");
 
 
-            game = new WordleGame(dictionary, 5, testLogger);
+            game = new WordleGame(dictionary, 6, testLogger);
         }
 
         @Test

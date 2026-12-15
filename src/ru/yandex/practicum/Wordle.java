@@ -23,7 +23,7 @@ public class Wordle {
         logger.logInfo("Программа запущена");
         WordleDictionaryLoader wdl = new WordleDictionaryLoader(logger);      // Создали загрузчик словаря
         WordleDictionary wd = wdl.readWordsFromFile("words_ru.txt");  // Прочитали словарь
-        WordleGame game = new WordleGame(wd, 5, logger);               //Создали игру
+        WordleGame game = new WordleGame(wd, 6, logger);               //Создали игру
 
         game.guessWord();                                                      // загадали слово
 
@@ -63,7 +63,7 @@ public class Wordle {
                 System.out.println(resultString);
 
             if (resultString.equals("+++++")) {
-                System.out.println("Поздравляю! Вы угадали слово!");
+                System.out.println("Поздравляю! Вы угадали слово! Загаданное слово было: " + game.getAnswer());
                 playable = false;
             } else if (game.getCurrentStep() >= game.getMaxSteps()) {
                 System.out.println("Увы, попытки закончились. Загаданное слово было: " + game.getAnswer());
