@@ -11,11 +11,13 @@ import java.util.Locale;
  */
 public class WordleDictionary {
     static final int WORD_LENGTH = 5;
-    Logger logger = new Logger();
+    private Logger logger;
     private List<String> words;
 
-    public WordleDictionary(List<String> words) {
+    public WordleDictionary(List<String> words, Logger logger) {
         this.words = words;
+        this.logger = logger;
+
     }
 
     public void add(String rawWord){
@@ -23,6 +25,7 @@ public class WordleDictionary {
 
             String clearWord = rawWord.toLowerCase().replace("ё", "е").trim();
             words.add(clearWord);
+
         }
     }
 
@@ -34,6 +37,17 @@ public class WordleDictionary {
 
     public List<String> getWords (){
         return words;
+    }
+
+    public boolean contains(String word) {
+        String cleanWord = word.toLowerCase().replace('ё', 'е').trim();
+        for (String dictWord : words) {
+
+            if (dictWord.equals(cleanWord)) {
+                return true;
+            }
+        }
+        return false;
     }
 
 
