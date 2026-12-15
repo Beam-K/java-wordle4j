@@ -19,7 +19,7 @@ public class Logger {
         }
     }
 
-    public void logInfo (String msg)  {
+    public void logInfo(String msg) {
         writer.println(msg);
         writer.flush();
     }

@@ -1,6 +1,5 @@
 package ru.yandex.practicum;
 
-
 import java.util.List;
 
 public class WordleDictionary {
