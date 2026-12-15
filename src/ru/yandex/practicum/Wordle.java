@@ -23,7 +23,7 @@ public class Wordle {
         logger.logInfo("Программа запущена");
         WordleDictionaryLoader wdl = new WordleDictionaryLoader(logger);      // Создали загрузчик словаря
         WordleDictionary wd = wdl.readWordsFromFile("words_ru.txt");  // Прочитали словарь
-        WordleGame game = new WordleGame( wd, 5, logger);               //Создали игру
+        WordleGame game = new WordleGame(wd, 5, logger);               //Создали игру
 
         game.guessWord();                                                      // загадали слово
 
@@ -39,12 +39,16 @@ public class Wordle {
                 continue;
 
             }else if (userWord.length() == WORD_LENGTH) {
-                if (!wd.contains(userWord)) {
-                    System.out.println("Слова \"" + userWord + "\" нет в словаре. Попробуйте другое.");
-                    logger.logInfo("Игрок ввел несуществующее слово: " + userWord);
-                    continue;
+
+                try {
+                    result = game.makeMove(userWord);
+                } catch (InvalidWordLengthException invalidWordLengthException) {
+                    System.out.println(invalidWordLengthException.getMessage());
+                    logger.logError(invalidWordLengthException);
+                } catch (WordNotFoundInDictionary wordNotFoundInDictionary) {
+                    System.out.println(wordNotFoundInDictionary.getMessage());
+                    logger.logError(wordNotFoundInDictionary);
                 }
-                result = game.makeMove(userWord);
 
 
             }else {
@@ -65,7 +69,7 @@ public class Wordle {
                 System.out.println("Увы, попытки закончились. Загаданное слово было: " + game.getAnswer());
                 playable = false;
             }
-        
+
             }
         }
 

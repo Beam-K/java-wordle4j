@@ -34,7 +34,14 @@ public class WordleGame {
         logger.logInfo("Загадали слово: " + answer);
     }
 
-    public ArrayList<Character> makeMove(String userWord) {
+    public ArrayList<Character> makeMove(String userWord) throws InvalidWordLengthException, WordNotFoundInDictionary  {
+
+        if (userWord.length() != WordleDictionary.WORD_LENGTH) {
+            throw new InvalidWordLengthException(userWord);
+        }
+        if (!dictionary.contains(userWord)) {
+            throw new WordNotFoundInDictionary(userWord);
+        }
         currentStep++;
         ArrayList<Character> result = new ArrayList<>();
 
