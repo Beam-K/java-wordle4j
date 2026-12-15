@@ -4,7 +4,7 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.List;
+
 
 /*
 этот класс содержит в себе всю рутину по работе с файлами словарей и с кодировками
@@ -17,7 +17,6 @@ public class WordleDictionaryLoader {
     public WordleDictionaryLoader(Logger logger) {
         this.logger = logger;
     }
-
 
     public WordleDictionary readWordsFromFile(String filename) {
 

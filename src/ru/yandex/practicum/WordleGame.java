@@ -35,23 +35,24 @@ public class WordleGame {
     }
 
     public ArrayList<Character> makeMove(String userWord) throws InvalidWordLengthException, WordNotFoundInDictionary  {
+        String normalizedWord = userWord.toLowerCase().replace('ё', 'е').trim();
 
-        if (userWord.length() != WordleDictionary.WORD_LENGTH) {
+        if (normalizedWord.length() != WordleDictionary.WORD_LENGTH) {
             throw new InvalidWordLengthException(userWord);
         }
-        if (!dictionary.contains(userWord)) {
+        if (!dictionary.contains(normalizedWord)) {
             throw new WordNotFoundInDictionary(userWord);
         }
         currentStep++;
         ArrayList<Character> result = new ArrayList<>();
 
-        for (int i = 0; i < userWord.length(); i++) {
-            if (userWord.charAt(i) == answer.charAt(i)) {
+        for (int i = 0; i < normalizedWord.length(); i++) {
+            if (normalizedWord.charAt(i) == answer.charAt(i)) {
                 result.add('+'); // буква присутствует в ответе и стоит на своем месте
             } else {
                 boolean charIsLost = true;
-                for (int j = 0; j < userWord.length(); j++){
-                    if(userWord.charAt(i) == answer.charAt(j)){
+                for (int j = 0; j < normalizedWord.length(); j++){
+                    if(normalizedWord.charAt(i) == answer.charAt(j)){
                         charIsLost = false;
                         break;
                     }else {
@@ -65,7 +66,7 @@ public class WordleGame {
                 }
             }
         }
-        history.put(userWord, result);
+        history.put(normalizedWord, result);
         return result;
     }
     public String makeResult(ArrayList<Character> result) {
@@ -84,8 +85,9 @@ public class WordleGame {
                 return word;
             }
         }
-
-        // Если цикл закончился и ничего не нашлось (такое бывает, если игрок ошибся в прошлых ходах)
+        if (currentStep < maxSteps) {
+            logger.logError(new RuntimeException("Критическая ошибка алгоритма подсказок: список кандидатов пуст, но игра не завершена."));
+        }
         return "Подсказок больше нет :(";
     }
 
