@@ -66,17 +66,23 @@ public class WordleGame {
         return formattedResult.toString();
     }
 
+    private Set<String> usedHints = new HashSet<>();
     public String getHint() {
         List<String> allWords = dictionary.getWords();
 
+
         for (String word : allWords) {
             if (isCandidateValid(word)) {
-                return word;
+                if (!usedHints.contains(word)) {
+                    usedHints.add(word);
+                    return word;
+                }
             }
         }
         if (currentStep < maxSteps) {
             logger.logError(new RuntimeException("Критическая ошибка алгоритма подсказок: список кандидатов пуст, но игра не завершена."));
         }
+
         return "Подсказок больше нет :(";
     }
 
@@ -92,7 +98,7 @@ public class WordleGame {
                 char guessChar = guessedWord.charAt(i);
 
                 if (status == '-') {
-                    if (guessedWord.indexOf(candidateChar) != -1) {
+                    if (candidate.indexOf(guessChar) != -1) {
                         return false;
                     }
                 } else if (status == '+') {
@@ -102,10 +108,10 @@ public class WordleGame {
                     }
                 } else if (status == '^') {
 
-                    if (candidateChar == guessChar) {
+                    if (guessChar == candidateChar) {
                         return false;
                     }
-                    if (guessedWord.indexOf(candidateChar) == -1) {
+                    if (candidate.indexOf(guessChar) == -1) {
                         return false;
                     }
                 }

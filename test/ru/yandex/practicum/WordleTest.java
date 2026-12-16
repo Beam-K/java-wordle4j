@@ -2,6 +2,8 @@ package ru.yandex.practicum;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.*;
@@ -83,6 +85,84 @@ class WordleTest {
 
         game.makeMove("диван");
         assertEquals(2, game.getCurrentStep(), "После второго хода счетчик должен быть 2");
+    }
+    @Test
+    void testNormalizationYoAndCase() {
+        dictionary.add("ЁМЕЛЯ");
+        assertTrue(dictionary.contains("ЕМЕЛЯ"), "Должен находить слово в верхнем регистре");
+        assertTrue(dictionary.contains("ёмеля"), "Должен находить слово с буквой ё");
+        assertTrue(dictionary.contains("емеля"), "Должен находить слово в нижнем регистре без ё");
+    }
+
+    @Test
+    void testEmptyDictionaryAfterLoad() {
+        WordleDictionary emptyDict = new WordleDictionary(new ArrayList<>(), testLogger);
+        assertTrue(emptyDict.getWords().isEmpty());
+    }
+
+    @Test
+    void testLoadNonExistentFileThrowsException() {
+        WordleDictionaryLoader wdl = new WordleDictionaryLoader(testLogger);
+
+        assertThrows(IOException.class, () -> {
+            wdl.readWordsFromFile("non_existent_file_xyz.txt");
+        });
+    }
+
+    @Test
+    void testHintFiltersOutGreyLetters() {
+        game.setAnswerForTest("книга");
+        game.makeMove("диван");
+
+        String hint = game.getHint();
+        assertFalse(hint.contains("д"), "Подсказка не должна содержать исключенные буквы");
+    }
+
+    @Test
+    void testHintsDoNotRepeat() {
+        game.setAnswerForTest("книга");
+        String hint1 = game.getHint();
+        String hint2 = game.getHint();
+
+        assertNotEquals(hint1, hint2, "Повторный запрос подсказки должен вернуть другое слово");
+    }
+
+    @Test
+    void NoStepsTakenOverlyShortWord() {
+        game.setAnswerForTest("книга");
+        int stepsBefore = game.getCurrentStep();
+
+        try {
+            game.makeMove("котя"); //4 буквы -пограничное значение
+        } catch (InvalidWordLengthException ignored) {}
+
+        assertEquals(stepsBefore, game.getCurrentStep(),
+                "Некорректный ввод не должен увеличивать счетчик шагов");
+    }
+    @Test
+    void StepsTakenNormalWord() {
+        game.setAnswerForTest("книга");
+        int stepsBefore = game.getCurrentStep();
+
+        try {
+            game.makeMove("диван");
+        } catch (InvalidWordLengthException ignored) {}
+
+        assertEquals(stepsBefore + 1, game.getCurrentStep(),
+                "Корректный ввод должен увеличивать счетчик шагов");
+    }
+
+    @Test
+    void NoStepsTakenOverlyLongWord() {
+        game.setAnswerForTest("книга"); //6 букв -пограничное значение
+        int stepsBefore = game.getCurrentStep();
+
+        try {
+            game.makeMove("коллаж");
+        } catch (InvalidWordLengthException ignored) {}
+
+        assertEquals(stepsBefore, game.getCurrentStep(),
+                "Некорректный ввод не должен увеличивать счетчик шагов");
     }
 }
 
