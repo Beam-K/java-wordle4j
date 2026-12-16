@@ -74,10 +74,9 @@ public class Wordle {
                     }
                 }
             }
-        }catch (Exception e){
+        } catch (Exception e) {
             System.err.println("Произошла системная ошибка: " + e.getMessage());
             e.printStackTrace();
-
         }
     }
 

@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class WordleTest {
@@ -86,6 +87,7 @@ class WordleTest {
         game.makeMove("диван");
         assertEquals(2, game.getCurrentStep(), "После второго хода счетчик должен быть 2");
     }
+
     @Test
     void testNormalizationYoAndCase() {
         dictionary.add("ЁМЕЛЯ");
@@ -134,11 +136,12 @@ class WordleTest {
 
         try {
             game.makeMove("котя"); //4 буквы -пограничное значение
-        } catch (InvalidWordLengthException ignored) {}
+        } catch (InvalidWordLengthException ignored) {
+        }
 
-        assertEquals(stepsBefore, game.getCurrentStep(),
-                "Некорректный ввод не должен увеличивать счетчик шагов");
+        assertEquals(stepsBefore, game.getCurrentStep(), "Некорректный ввод не должен увеличивать счетчик шагов");
     }
+
     @Test
     void StepsTakenNormalWord() {
         game.setAnswerForTest("книга");
@@ -146,10 +149,10 @@ class WordleTest {
 
         try {
             game.makeMove("диван");
-        } catch (InvalidWordLengthException ignored) {}
+        } catch (InvalidWordLengthException ignored) {
+        }
 
-        assertEquals(stepsBefore + 1, game.getCurrentStep(),
-                "Корректный ввод должен увеличивать счетчик шагов");
+        assertEquals(stepsBefore + 1, game.getCurrentStep(), "Корректный ввод должен увеличивать счетчик шагов");
     }
 
     @Test
@@ -159,10 +162,9 @@ class WordleTest {
 
         try {
             game.makeMove("коллаж");
-        } catch (InvalidWordLengthException ignored) {}
-
-        assertEquals(stepsBefore, game.getCurrentStep(),
-                "Некорректный ввод не должен увеличивать счетчик шагов");
+        } catch (InvalidWordLengthException ignored) {
+        }
+        assertEquals(stepsBefore, game.getCurrentStep(), "Некорректный ввод не должен увеличивать счетчик шагов");
     }
 }
 

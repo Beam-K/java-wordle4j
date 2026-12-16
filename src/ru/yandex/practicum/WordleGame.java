@@ -67,9 +67,9 @@ public class WordleGame {
     }
 
     private Set<String> usedHints = new HashSet<>();
+
     public String getHint() {
         List<String> allWords = dictionary.getWords();
-
 
         for (String word : allWords) {
             if (isCandidateValid(word)) {
@@ -82,7 +82,6 @@ public class WordleGame {
         if (currentStep < maxSteps) {
             logger.logError(new RuntimeException("Критическая ошибка алгоритма подсказок: список кандидатов пуст, но игра не завершена."));
         }
-
         return "Подсказок больше нет :(";
     }
 
