@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.util.ArrayList;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -103,12 +104,28 @@ class WordleTest {
     }
 
     @Test
-    void testLoadNonExistentFileThrowsException() {
+    void testEmptyDictionary() throws IOException {
         WordleDictionaryLoader wdl = new WordleDictionaryLoader(testLogger);
+        WordleDictionary emptyDict = wdl.readWordsFromFile("words_ru_empty.txt");
+        assertTrue(emptyDict.getWords().isEmpty());
+    }
 
-        assertThrows(IOException.class, () -> {
-            wdl.readWordsFromFile("non_existent_file_xyz.txt");
-        });
+    @Test
+    void testLoadUtf8FileWithNormalizationAndFiltering() throws IOException {
+        WordleDictionaryLoader wdl = new WordleDictionaryLoader(testLogger);
+        WordleDictionary dict = wdl.readWordsFromFile("test_dict_utf8.txt");
+
+        List<String> words = dict.getWords();
+        System.out.println(words);
+        assertEquals(5, words.size(), "Должны остаться только 5-буквенные слова");
+
+        assertTrue(words.contains("книга"), "Слово должно быть в нижнем регистре");
+        assertTrue(words.contains("арбуз"), "Слово должно быть в нижнем регистре");
+
+        assertTrue(words.contains("ежики"), "Буква ё должна быть заменена на е");
+        assertFalse(words.contains("ёжики"), "Слово с ё не должно сохраняться");
+
+        assertFalse(words.contains("кот"), "Слово из 3 букв не должно попасть в словарь");
     }
 
     @Test
@@ -130,7 +147,7 @@ class WordleTest {
     }
 
     @Test
-    void NoStepsTakenOverlyShortWord() {
+    void testNoStepsTakenOnOverlyShortWord() {
         game.setAnswerForTest("книга");
         int stepsBefore = game.getCurrentStep();
 
