@@ -27,7 +27,7 @@ class WordleTest {
         dictionary.add("яхонт");
         dictionary.add("ездок");
         dictionary.add("багет");
-
+        dictionary.add("касса");
         game = new WordleGame(dictionary, 6, testLogger);
     }
 
@@ -182,6 +182,12 @@ class WordleTest {
         } catch (InvalidWordLengthException ignored) {
         }
         assertEquals(stepsBefore, game.getCurrentStep(), "Некорректный ввод не должен увеличивать счетчик шагов");
+    }
+    @Test
+    void testDuplicateLetterWithExactMatch() {
+        game.setAnswerForTest("маска");
+        String result = game.makeResult(game.makeMove("касса"));
+        assertEquals("^++-+", result, "Единственная 'С' в ответе должна дать только один '+', остальные - '-'");
     }
 }
 

@@ -31,29 +31,32 @@ public class WordleGame {
         if (!dictionary.contains(normalizedWord)) {
             throw new WordNotFoundInDictionary(userWord);
         }
-        currentStep++;
-        ArrayList<Character> result = new ArrayList<>();
 
-        for (int i = 0; i < normalizedWord.length(); i++) {
+        currentStep++;
+        ArrayList<Character> result = new ArrayList<>(Collections.nCopies(5, '-'));
+        boolean[] usedInAnswer = new boolean[5];
+
+
+        for (int i = 0; i < 5; i++) {
             if (normalizedWord.charAt(i) == answer.charAt(i)) {
-                result.add('+');                                   // буква присутствует в ответе и стоит на своем месте
-            } else {
-                boolean charIsLost = true;
-                for (int j = 0; j < normalizedWord.length(); j++) {
-                    if (normalizedWord.charAt(i) == answer.charAt(j)) {
-                        charIsLost = false;
-                        break;
-                    } else {
-                        charIsLost = true;
-                    }
-                }
-                if (charIsLost) {
-                    result.add('-');                                                       // буква отсутствует в ответе
-                } else {
-                    result.add('^');                           //буква присутствует в ответе, но стоит не на своем месте
+                result.set(i, '+');
+                usedInAnswer[i] = true;
+            }
+        }
+
+        for (int i = 0; i < 5; i++) {
+            if (result.get(i) == '+') continue;
+
+            char letter = normalizedWord.charAt(i);
+            for (int j = 0; j < 5; j++) {
+                if (!usedInAnswer[j] && answer.charAt(j) == letter) {
+                    result.set(i, '^');
+                    usedInAnswer[j] = true;
+                    break;
                 }
             }
         }
+
         history.put(normalizedWord, result);
         return result;
     }
@@ -86,31 +89,35 @@ public class WordleGame {
     }
 
     private boolean isCandidateValid(String candidate) {
-
         for (Map.Entry<String, ArrayList<Character>> entry : history.entrySet()) {
             String guessedWord = entry.getKey();
             ArrayList<Character> result = entry.getValue();
 
             for (int i = 0; i < 5; i++) {
-                char candidateChar = candidate.charAt(i);
-                char status = result.get(i);
                 char guessChar = guessedWord.charAt(i);
+                char status = result.get(i);
+                char candidateChar = candidate.charAt(i);
 
                 if (status == '-') {
                     if (candidate.indexOf(guessChar) != -1) {
                         return false;
                     }
                 } else if (status == '+') {
-
                     if (candidateChar != guessChar) {
                         return false;
                     }
                 } else if (status == '^') {
-
-                    if (guessChar == candidateChar) {
+                    if (candidateChar == guessChar) {
                         return false;
                     }
-                    if (candidate.indexOf(guessChar) == -1) {
+                    boolean foundElsewhere = false;
+                    for (int j = 0; j < 5; j++) {
+                        if (j != i && candidate.charAt(j) == guessChar) {
+                            foundElsewhere = true;
+                            break;
+                        }
+                    }
+                    if (!foundElsewhere) {
                         return false;
                     }
                 }
